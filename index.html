@@ -1,0 +1,51 @@
+<h1>Will you be my girlfriend? ❤️</h1>
+
+<button id="yes" onclick="sendAnswer('Yes')">Yes</button>
+<button onclick="sendAnswer('No')">No</button>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+margin-top:120px;
+overflow:hidden;
+}
+
+button{
+padding:12px 25px;
+font-size:20px;
+margin:10px;
+cursor:pointer;
+}
+</style>
+
+<script>
+
+function sendAnswer(value){
+fetch("YOUR_WEB_APP_URL?answer=" + value);
+alert("Response recorded: " + value);
+}
+
+const yesBtn = document.getElementById("yes");
+
+let moveCount = 0;
+let maxMoves = 50;
+
+yesBtn.addEventListener("mouseover", function(){
+
+if(moveCount >= maxMoves){
+return;
+}
+
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 50);
+
+yesBtn.style.position = "absolute";
+yesBtn.style.left = x + "px";
+yesBtn.style.top = y + "px";
+
+moveCount++;
+
+});
+
+</script>
